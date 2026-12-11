@@ -1,0 +1,257 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Student Fun Zone</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #eaf0ff;
+            text-align: center;
+            padding: 30px;
+        }
+
+        .container {
+            background: white;
+            max-width: 500px;
+            margin: auto;
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: 0 4px 15px #aaa;
+        }
+
+        h1 {
+            color: #303f9f;
+            cursor: pointer;
+        }
+
+        input, select {
+            width: 90%;
+            padding: 12px;
+            margin: 10px;
+            border: 2px solid #ccc;
+            border-radius: 8px;
+        }
+
+        button {
+            padding: 12px 20px;
+            margin: 8px;
+            border: none;
+            border-radius: 8px;
+            background: #3949ab;
+            color: white;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #1a237e;
+        }
+
+        .highlight {
+            background: #d1e7ff;
+        }
+
+        #result {
+            margin-top: 20px;
+            padding: 15px;
+            background: #f1f3ff;
+            border-radius: 10px;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container" id="card">
+
+    <h1 id="heading">Student Fun Zone 🎓</h1>
+
+    <p>Welcome! Let's play with JavaScript Events.</p>
+
+    <h2>❤️ Likes: <span id="likes">0</span></h2>
+
+    <button id="likeBtn">Like ❤️</button>
+    <button id="resetBtn">Reset Likes</button>
+
+    <hr>
+
+    <h3>Student Registration</h3>
+
+    <form id="studentForm">
+
+        <input
+            type="text"
+            id="name"
+            placeholder="Enter your name"
+        >
+
+        <p id="liveText">Your name will appear here...</p>
+
+        <p id="keyText">Press any key in name field...</p>
+
+        <select id="course">
+            <option value="">Select Course</option>
+            <option value="Software Engineering">Software Engineering</option>
+            <option value="Web Development">Web Development</option>
+            <option value="Cyber Security">Cyber Security</option>
+        </select>
+
+        <p id="courseText">Your course will appear here.</p>
+
+        <button type="submit">Register</button>
+
+    </form>
+
+    <div id="result">
+        Your profile will appear here!
+    </div>
+
+</div>
+
+<script>
+
+    // Selecting Elements
+    const heading = document.getElementById("heading");
+    const card = document.getElementById("card");
+    const likeBtn = document.getElementById("likeBtn");
+    const resetBtn = document.getElementById("resetBtn");
+    const likes = document.getElementById("likes");
+
+    const nameInput = document.getElementById("name");
+    const liveText = document.getElementById("liveText");
+    const keyText = document.getElementById("keyText");
+
+    const course = document.getElementById("course");
+    const courseText = document.getElementById("courseText");
+
+    const form = document.getElementById("studentForm");
+    const result = document.getElementById("result");
+
+
+    // 1. CLICK EVENT
+    let count = 0;
+
+    likeBtn.addEventListener("click", function() {
+
+        count++;
+
+        likes.textContent = count;
+
+    });
+
+
+    // 2. CLICK EVENT - RESET
+    resetBtn.addEventListener("click", function() {
+
+        count = 0;
+
+        likes.textContent = count;
+
+    });
+
+
+    // 3. DOUBLE CLICK EVENT
+    heading.addEventListener("dblclick", function() {
+
+        heading.textContent = "Welcome Hina! ❤️";
+
+    });
+
+
+    // 4. MOUSEOVER EVENT
+    card.addEventListener("mouseover", function() {
+
+        card.classList.add("highlight");
+
+    });
+
+
+    // 5. MOUSEOUT EVENT
+    card.addEventListener("mouseout", function() {
+
+        card.classList.remove("highlight");
+
+    });
+
+
+    // 6. INPUT EVENT
+    nameInput.addEventListener("input", function() {
+
+        liveText.textContent =
+            "Hello " + nameInput.value;
+
+    });
+
+
+    // 7. KEYDOWN EVENT
+    nameInput.addEventListener("keydown", function(event) {
+
+        keyText.textContent =
+            "Key Pressed: " + event.key;
+
+    });
+
+
+    // 8. KEYUP EVENT
+    nameInput.addEventListener("keyup", function(event) {
+
+        console.log("Key Released: " + event.key);
+
+    });
+
+
+    // 9. CHANGE EVENT
+    course.addEventListener("change", function() {
+
+        courseText.textContent =
+            "Selected Course: " + course.value;
+
+    });
+
+
+    // 10. FOCUS EVENT
+    nameInput.addEventListener("focus", function() {
+
+        nameInput.style.borderColor = "blue";
+
+    });
+
+
+    // 11. BLUR EVENT
+    nameInput.addEventListener("blur", function() {
+
+        nameInput.style.borderColor = "#ccc";
+
+    });
+
+
+    // 12. SUBMIT EVENT
+    form.addEventListener("submit", function(event) {
+
+        event.preventDefault();
+
+        const studentName = nameInput.value.trim();
+        const studentCourse = course.value;
+
+        if (studentName === "" || studentCourse === "") {
+
+            result.textContent =
+                "Please enter name and select course!";
+
+            return;
+        }
+
+        result.innerHTML = `
+            <h3>Registration Successful! 🎉</h3>
+            <p>Student Name: ${studentName}</p>
+            <p>Course: ${studentCourse}</p>
+            <p>Total Likes: ${count}</p>
+        `;
+
+    });
+
+</script>
+
+</body>
+</html>
